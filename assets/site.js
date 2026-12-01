@@ -28,7 +28,7 @@
     '<label for="alternar-revisao"><input type="checkbox" id="alternar-revisao"' + (revisao ? " checked" : "") +
     '> Mostrar pendências de revisão</label></div>';
   document.body.insertBefore(barra, document.body.firstChild);
-  barra.querySelector("input").addEventListener("change", function (ev) {
+  barra.querySelector("#alternar-revisao").addEventListener("change", function (ev) {
     document.body.classList.toggle("modo-revisao", ev.target.checked);
     try { localStorage.setItem("cc-revisao", ev.target.checked ? "1" : "0"); } catch (e) {}
   });

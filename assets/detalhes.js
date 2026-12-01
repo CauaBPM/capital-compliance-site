@@ -282,3 +282,82 @@ window.addEventListener("load", function () { window.dispatchEvent(new Event("sc
   window.addEventListener("scroll", function () { if (!pend) { pend = true; requestAnimationFrame(function () { pend = false; atualizar(); }); } }, { passive: true });
   atualizar();
 })();
+
+/* 14 · Arco da primeira tela reage à rolagem: o arco se aprofunda e o conteúdo sobe um pouco e esmaece */
+(function () {
+  "use strict";
+  var heroi = document.querySelector(".x-hero.escuro");
+  if (!heroi || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var conteudo = heroi.querySelector(".wrap");
+  var pend = false;
+  function quadro() {
+    pend = false;
+    var celular = window.innerWidth < 760;
+    var base = celular ? 24 : 48, max = celular ? 64 : 150;
+    var h = heroi.offsetHeight;
+    var p = Math.max(0, Math.min(1, window.scrollY / (h * 0.8)));
+    var suave = 1 - Math.pow(1 - p, 2);
+    heroi.style.borderRadius = "0 0 50% 50% / 0 0 " + (base + (max - base) * suave).toFixed(1) + "px " + (base + (max - base) * suave).toFixed(1) + "px";
+    if (conteudo) {
+      conteudo.style.transform = "translateY(" + (-40 * suave).toFixed(1) + "px)";
+      conteudo.style.opacity = (1 - 0.35 * suave).toFixed(3);
+    }
+  }
+  window.addEventListener("scroll", function () { if (!pend) { pend = true; requestAnimationFrame(quadro); } }, { passive: true });
+  window.addEventListener("resize", quadro);
+  quadro();
+})();
+
+/* 15 · Costura entre seções: curva suave com fio dourado em toda troca de cor (menos a primeira tela, que tem o arco) */
+(function () {
+  "use strict";
+  var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var NS = "http://www.w3.org/2000/svg";
+  var main = document.querySelector("main");
+  if (!main) return;
+  var corBody = getComputedStyle(document.body).backgroundColor;
+  var cor = function (el) {
+    var c = getComputedStyle(el).backgroundColor;
+    return (!c || c === "transparent" || c === "rgba(0, 0, 0, 0)") ? corBody : c;
+  };
+  var blocos = Array.prototype.filter.call(main.children, function (el) { return el.tagName === "SECTION" || el.tagName === "NAV"; });
+  var rodape = document.querySelector("footer.rodape");
+  if (rodape) blocos.push(rodape);
+  blocos = blocos.filter(function (el) { return el.offsetHeight > 0; });
+  var fios = [], n = 0;
+  for (var i = 0; i < blocos.length - 1; i++) {
+    var a = blocos[i], b = blocos[i + 1];
+    if (a.classList.contains("x-hero")) continue;          // a primeira tela termina no arco
+    var ca = cor(a), cb = cor(b);
+    if (ca === cb) continue;
+    var espelho = n++ % 2 === 1;                            // alterna o sentido da curva
+    var borda = "C 760 12, 640 26, 480 26 S 180 16, 0 20";
+    var d = "M1000 12 " + borda;
+    var div = document.createElement("div");
+    div.className = "cc-costura-secao"; div.setAttribute("aria-hidden", "true");
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 1000 36"); svg.setAttribute("preserveAspectRatio", "none");
+    if (espelho) svg.style.transform = "scaleX(-1)";
+    svg.innerHTML = '<rect width="1000" height="36" fill="' + cb + '"/>' +
+      '<path d="M0 0 H1000 V12 ' + borda + ' Z" fill="' + ca + '"/>' +
+      '<path class="fio" d="' + d + '" vector-effect="non-scaling-stroke"/>';
+    div.appendChild(svg);
+    b.parentNode.insertBefore(div, b);
+    var fio = svg.querySelector(".fio");
+    var L = fio.getTotalLength(); fio.style.strokeDasharray = L;
+    fios.push({ el: div, fio: fio, L: L });
+  }
+  function quadro() {
+    var H = window.innerHeight;
+    fios.forEach(function (f) {
+      if (reduzido) { f.fio.style.strokeDashoffset = 0; return; }
+      var top = f.el.getBoundingClientRect().top;
+      var p = Math.max(0, Math.min(1, (H - top) / (H * 0.45)));   // desenha enquanto entra na tela
+      f.fio.style.strokeDashoffset = f.L * (1 - p);
+    });
+  }
+  var pend = false;
+  window.addEventListener("scroll", function () { if (!pend) { pend = true; requestAnimationFrame(function () { pend = false; quadro(); }); } }, { passive: true });
+  window.addEventListener("resize", quadro);
+  quadro();
+})();
