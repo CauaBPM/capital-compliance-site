@@ -1,0 +1,307 @@
+/* Capital Compliance — comportamento do protótipo.
+   Cabeçalho e rodapé são montados aqui para não repetir o HTML em cada página.
+   Na implementação final, use o sistema de templates do CMS/framework escolhido. */
+(function () {
+  "use strict";
+  var C = window.CC_CONFIG;
+  var pagina = document.body.getAttribute("data-pagina") || "inicio";
+  var CONF = '<mark class="confirmar">[confirmar com a Capital Compliance]</mark>';
+
+  function waLink(linha, msg) {
+    var l = C.whatsapp.linhas[linha || C.whatsapp.principal];
+    var texto = msg || "Olá, vim pelo site da Capital Account e gostaria de conversar.";
+    return "https://wa.me/" + l.numero + "?text=" + encodeURIComponent(texto);
+  }
+
+  /* ---------- Barra do protótipo e modo revisão ---------- */
+  var revisao = true;
+  try { var salvo = localStorage.getItem("cc-revisao"); if (salvo !== null) revisao = salvo === "1"; } catch (e) {}
+  document.body.classList.toggle("modo-revisao", revisao);
+  var barra = document.createElement("div");
+  barra.className = "barra-prototipo";
+  barra.setAttribute("role", "region");
+  barra.setAttribute("aria-label", "Controles do protótipo");
+  barra.innerHTML =
+    '<div class="wrap"><span><b>Protótipo para avaliação.</b> Não é o site publicado. ' +
+    'Formulário sem envio conectado; contatos copiados do site atual, a confirmar. ' +
+    "</span>" +
+    '<label for="alternar-revisao"><input type="checkbox" id="alternar-revisao"' + (revisao ? " checked" : "") +
+    '> Mostrar pendências de revisão</label></div>';
+  document.body.insertBefore(barra, document.body.firstChild);
+  barra.querySelector("input").addEventListener("change", function (ev) {
+    document.body.classList.toggle("modo-revisao", ev.target.checked);
+    try { localStorage.setItem("cc-revisao", ev.target.checked ? "1" : "0"); } catch (e) {}
+  });
+
+  /* ---------- Cabeçalho ---------- */
+  var links = [
+    ["servicos.html", "Serviços", "servicos"],
+    ["index.html#como-funciona", "Como funciona", ""],
+    ["index.html#perguntas", "Perguntas", ""],
+    ["index.html#contato", "Contato", ""]
+  ];
+  function itens() {
+    return links.map(function (l) {
+      var atual = (l[2] && pagina === l[2]) ? ' aria-current="page"' : "";
+      return '<li><a href="' + l[0] + '"' + atual + ">" + l[1] + "</a></li>";
+    }).join("");
+  }
+  var principal = C.whatsapp.linhas[C.whatsapp.principal];
+  var topo = document.querySelector("[data-inc=topo]");
+  if (topo) {
+    topo.outerHTML =
+      '<header class="topo" id="topo"><div class="wrap">' +
+      '<a class="logo logo-img" href="index.html"><img src="assets/logo-colorido.png" alt="Capital Compliance, página inicial" width="1024" height="355"></a>' +
+      '<nav class="nav" aria-label="Principal"><ul>' + itens() + "</ul>" +
+      '<a class="btn btn-secundario" href="proposta.html">Solicitar proposta</a></nav>' +
+      '<div class="menu-movel-acoes">' +
+      '<a class="btn btn-secundario" href="proposta.html">Proposta</a>' +
+      '<button class="btn btn-principal" type="button" id="botao-menu" aria-expanded="false" aria-controls="painel-menu">Menu</button>' +
+      "</div></div></header>" +
+      '<div class="painel-menu" id="painel-menu" role="dialog" aria-modal="true" aria-label="Menu" inert>' +
+      '<div class="wrap"><ul>' + itens() + '<li><a href="proposta.html">Solicitar proposta</a></li></ul>' +
+      '<a class="btn btn-principal" data-wa href="#">Falar pelo WhatsApp</a>' +
+      '<div class="contatos-menu legenda"><span>Contabilidade · ' + C.whatsapp.linhas.contabilidade.exibicao + "</span>" +
+      "<span>Jurídico · " + C.whatsapp.linhas.juridico.exibicao + "</span></div>" +
+      '<button class="btn btn-secundario" type="button" id="fechar-menu">Fechar menu</button></div></div>';
+  }
+
+  /* ---------- Rodapé ---------- */
+  var rodape = document.querySelector("[data-inc=rodape]");
+  if (rodape) {
+    rodape.outerHTML =
+      '<footer class="rodape escuro"><div class="wrap"><div class="rodape-colunas">' +
+      '<div><a class="logo logo-img logo-rodape" href="index.html"><img src="assets/logo-branco.png" alt="Capital Compliance, página inicial" width="1024" height="355"></a>' +
+      "<p>Contábil e jurídico no mesmo caso, em Vila Velha/ES.</p></div>" +
+      '<div><h2>Serviços</h2><ul><li><a href="contabilidade-mensal.html">Contabilidade e folha</a></li><li><a href="servicos.html#rotina">Abertura de empresa</a></li><li><a href="servicos.html#tributario">Recuperação tributária</a></li><li><a href="servicos.html#patrimonio">Holdings</a></li>' +
+      '<li><a class="rodape-mais" href="servicos.html">Todos os serviços →</a></li></ul></div>' +
+      '<div><h2>WhatsApp</h2><ul class="rodape-contatos">' +
+      '<li><span>Contabilidade</span><a data-wa data-wa-linha="contabilidade" href="#">' + C.whatsapp.linhas.contabilidade.exibicao + "</a></li>" +
+      '<li><span>Jurídico</span><a data-wa data-wa-linha="juridico" href="#">' + C.whatsapp.linhas.juridico.exibicao + "</a></li>" +
+      '<li><span>E-mail</span><span class="rodape-email">' + C.email + "</span></li></ul></div>" +
+      '<div><h2>Endereço</h2><p>' + C.endereco.linha1 + "<br>" + C.endereco.linha2 + '</p><p style="margin-top:8px"><a href="' + C.endereco.mapa + '" target="_blank" rel="noopener">Abrir no mapa →</a></p></div>' +
+      "</div>" +
+      '<div class="rodape-base"><span>© 2026 Capital Compliance · <a href="privacidade.html">Privacidade e dados pessoais</a></span>' +
+      '<span class="so-revisao">Razão social, CNPJ, CRC-ES, OAB/ES e redes sociais ' + CONF + "</span></div></div></footer>";
+  }
+
+  /* ---------- Links de WhatsApp a partir da configuração ---------- */
+  document.querySelectorAll("[data-wa]").forEach(function (a) {
+    a.href = waLink(a.getAttribute("data-wa-linha"), a.getAttribute("data-wa-msg"));
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+  document.querySelectorAll("[data-contato]").forEach(function (el) {
+    var k = el.getAttribute("data-contato");
+    if (k === "email") el.textContent = C.email;
+    if (C.whatsapp.linhas[k]) el.textContent = C.whatsapp.linhas[k].exibicao;
+  });
+  void principal;
+
+  /* ---------- Cabeçalho compacto ao rolar (88 → 64px) ---------- */
+  var header = document.getElementById("topo");
+  if (header) {
+    var compacto = false;
+    var verificar = function () {
+      var c = window.scrollY > 24;
+      if (c !== compacto) { compacto = c; header.classList.toggle("compacto", c); }
+    };
+    window.addEventListener("scroll", verificar, { passive: true });
+    verificar();
+  }
+
+  /* ---------- Menu móvel: abre, prende o foco, Esc fecha, devolve o foco ---------- */
+  var botaoMenu = document.getElementById("botao-menu");
+  var painel = document.getElementById("painel-menu");
+  function focaveis() {
+    return Array.prototype.slice.call(painel.querySelectorAll("a[href], button:not([disabled])"));
+  }
+  function abrirMenu() {
+    // o painel começa logo abaixo do cabeçalho, onde quer que ele esteja
+    var h = document.getElementById("topo"); if (h) painel.style.top = Math.max(0, h.getBoundingClientRect().bottom) + "px";
+    painel.removeAttribute("inert");
+    painel.classList.add("aberto");
+    document.body.classList.add("menu-aberto");
+    botaoMenu.setAttribute("aria-expanded", "true");
+    botaoMenu.textContent = "Fechar";
+    var f = focaveis(); if (f[0]) f[0].focus();
+  }
+  function fecharMenu(devolverFoco) {
+    painel.classList.remove("aberto");
+    painel.setAttribute("inert", "");
+    document.body.classList.remove("menu-aberto");
+    botaoMenu.setAttribute("aria-expanded", "false");
+    botaoMenu.textContent = "Menu";
+    if (devolverFoco) botaoMenu.focus();
+  }
+  if (botaoMenu && painel) {
+    botaoMenu.addEventListener("click", function () {
+      if (botaoMenu.getAttribute("aria-expanded") === "true") fecharMenu(true); else abrirMenu();
+    });
+    document.getElementById("fechar-menu").addEventListener("click", function () { fecharMenu(true); });
+    painel.addEventListener("click", function (ev) {
+      if (ev.target.closest("a[href*='#']") || ev.target.closest("a[href$='.html']")) fecharMenu(false);
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (!painel.classList.contains("aberto")) return;
+      if (ev.key === "Escape") { ev.preventDefault(); fecharMenu(true); return; }
+      if (ev.key === "Tab") {
+        var f = focaveis().concat([botaoMenu]);
+        var i = f.indexOf(document.activeElement);
+        if (ev.shiftKey && i <= 0) { ev.preventDefault(); f[f.length - 1].focus(); }
+        else if (!ev.shiftKey && i === f.length - 1) { ev.preventDefault(); f[0].focus(); }
+      }
+    });
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", function (m) { if (m.matches) fecharMenu(false); });
+  }
+
+  /* ---------- Detalhes que expandem junto ao título (serviços e perguntas) ---------- */
+  document.querySelectorAll("[data-expande]").forEach(function (btn) {
+    var alvo = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!alvo) return;
+    alvo.setAttribute("inert", "");
+    btn.addEventListener("click", function () {
+      var aberto = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!aberto));
+      alvo.classList.toggle("aberto", !aberto);
+      if (aberto) alvo.setAttribute("inert", ""); else alvo.removeAttribute("inert");
+      var s = btn.querySelector(".sinal"); if (s && !s.classList.contains("cruz")) s.textContent = aberto ? "+" : "−";
+      var t = btn.querySelector(".texto-botao");
+      if (t) t.textContent = aberto ? t.getAttribute("data-fechado") : t.getAttribute("data-aberto");
+    });
+  });
+
+  /* ---------- Formulário de proposta ---------- */
+  var form = document.getElementById("form-proposta");
+  if (!form) return;
+
+  var params = new URLSearchParams(location.search);
+  var assunto = document.getElementById("assunto");
+  if (params.get("servico") && assunto) {
+    var op = assunto.querySelector('option[value="' + params.get("servico") + '"]');
+    if (op) assunto.value = op.value;
+  }
+
+  var radios = form.querySelectorAll("input[name=retorno]");
+  var rotuloContato = document.getElementById("rotulo-contato");
+  var dicaContato = document.getElementById("dica-contato");
+  var contato = document.getElementById("contato");
+  function ajustarContato() {
+    var email = form.querySelector("input[name=retorno]:checked").value === "email";
+    rotuloContato.textContent = email ? "Seu e-mail" : "Seu WhatsApp com DDD";
+    dicaContato.textContent = email ? "Usaremos só para responder a este pedido." : "Só números, com DDD. Usaremos só para responder a este pedido.";
+    contato.type = email ? "email" : "tel";
+    contato.autocomplete = email ? "email" : "tel-national";
+    contato.inputMode = email ? "email" : "tel";
+    limparErro(contato);
+  }
+  radios.forEach(function (r) { r.addEventListener("change", ajustarContato); });
+
+  function erroDe(campo) { return document.getElementById(campo.id + "-erro"); }
+  function marcarErro(campo, msg) {
+    campo.setAttribute("aria-invalid", "true");
+    var e = erroDe(campo); e.textContent = msg; e.hidden = false;
+  }
+  function limparErro(campo) {
+    campo.removeAttribute("aria-invalid");
+    var e = erroDe(campo); if (e) { e.textContent = ""; e.hidden = true; }
+  }
+  ["nome", "contato", "assunto"].forEach(function (id) {
+    var c = document.getElementById(id);
+    c.addEventListener("input", function () { if (c.getAttribute("aria-invalid")) limparErro(c); });
+    c.addEventListener("change", function () { if (c.getAttribute("aria-invalid")) limparErro(c); });
+  });
+
+  function validar() {
+    var erros = [];
+    var nome = document.getElementById("nome");
+    var porEmail = form.querySelector("input[name=retorno]:checked").value === "email";
+    [nome, contato, assunto].forEach(limparErro);
+    if (nome.value.trim().length < 2) { marcarErro(nome, "Informe seu nome."); erros.push(nome); }
+    var v = contato.value.trim();
+    if (porEmail) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { marcarErro(contato, "Informe um e-mail completo, como nome@empresa.com.br."); erros.push(contato); }
+    } else {
+      var dig = v.replace(/\D/g, "");
+      if (dig.length < 10 || dig.length > 11) { marcarErro(contato, "Informe o número com DDD: 10 ou 11 algarismos."); erros.push(contato); }
+    }
+    if (!assunto.value) { marcarErro(assunto, "Escolha um assunto. Se ainda não souber, marque “Ainda não sei”."); erros.push(assunto); }
+    return erros;
+  }
+
+  var resumo = document.getElementById("resumo-erros");
+  var resultado = document.getElementById("resultado");
+  var botao = document.getElementById("enviar");
+
+  function mostrarResultado(tipo, html) {
+    resultado.className = "resultado " + tipo;
+    resultado.innerHTML = html;
+    resultado.hidden = false;
+    resultado.focus();
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    resultado.hidden = true;
+    var erros = validar();
+    if (erros.length) {
+      resumo.innerHTML = "<p><b>Corrija " + (erros.length === 1 ? "1 campo" : erros.length + " campos") + " para enviar:</b></p><ul>" +
+        erros.map(function (c) { return '<li><a href="#' + c.id + '">' + erroDe(c).textContent + "</a></li>"; }).join("") + "</ul>";
+      resumo.hidden = false;
+      resumo.focus();
+      return;
+    }
+    resumo.hidden = true;
+
+    var porEmail = form.querySelector("input[name=retorno]:checked").value === "email";
+    var dados = {
+      nome: document.getElementById("nome").value.trim(),
+      retorno: porEmail ? "email" : "whatsapp",
+      contato: contato.value.trim(),
+      assunto: assunto.value,
+      empresa: document.getElementById("empresa").value.trim(),
+      detalhes: document.getElementById("detalhes").value.trim(),
+      origem: location.pathname,
+      enviadoEm: new Date().toISOString()
+    };
+    var textoBotao = botao.textContent;
+    botao.setAttribute("aria-busy", "true");
+    botao.disabled = true;
+    botao.textContent = "Enviando…";
+
+    function restaurar() { botao.removeAttribute("aria-busy"); botao.disabled = false; botao.textContent = textoBotao; }
+
+    if (!C.formEndpoint) {
+      // Integração pendente: não fingir envio.
+      setTimeout(function () {
+        restaurar();
+        mostrarResultado("pendente",
+          "<h2>Envio ainda não conectado</h2>" +
+          "<p>Os campos estão corretos, mas este protótipo não envia dados. <b>Nada foi enviado.</b></p>" +
+          "<p>Antes do lançamento, defina quem recebe os pedidos e configure <code>formEndpoint</code> em <code>assets/config.js</code>. " +
+          'Enquanto isso, fale pelo <a data-wa-dinamico href="' + waLink(null, "Olá, vim pelo site da Capital Account e gostaria de pedir uma proposta.") + '" target="_blank" rel="noopener">WhatsApp da contabilidade</a>.</p>');
+      }, 400);
+      return;
+    }
+
+    fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados) })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        restaurar();
+        form.reset();
+        ajustarContato();
+        var quando = new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+        mostrarResultado("ok",
+          "<h2>Pedido de proposta enviado</h2>" +
+          "<p>Recebemos seu pedido em " + quando + ". A equipe vai retornar pelo " + (porEmail ? "e-mail" : "WhatsApp") + " que você informou para entender o caso e combinar a proposta por escrito.</p>" +
+          '<p>Se quiser adiantar a conversa, <a href="' + waLink(null) + '" target="_blank" rel="noopener">fale pelo WhatsApp</a>.</p>');
+      })
+      .catch(function () {
+        restaurar();
+        mostrarResultado("falha",
+          "<h2>Não conseguimos enviar seu pedido</h2>" +
+          "<p>Seus dados continuam no formulário. Tente enviar de novo em alguns instantes ou fale pelo " +
+          '<a href="' + waLink(null) + '" target="_blank" rel="noopener">WhatsApp</a>.</p>');
+      });
+  });
+})();

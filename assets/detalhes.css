@@ -1,0 +1,129 @@
+/* Detalhes animados aplicados ao site (exemplos em detalhes.html).
+   Todos são decorativos: o conteúdo aparece completo sem eles. */
+
+/* 1 · Barra de leitura (páginas internas) */
+.cc-leitura { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 2px; z-index: 40; background: var(--ouro-medio); transform-origin: left; transform: scaleX(0); pointer-events: none; }
+
+/* 2 · Indicador que desliza no menu */
+.nav ul.com-indicador { position: relative; }
+.nav ul.com-indicador a, .nav ul.com-indicador a:hover, .nav ul.com-indicador a[aria-current="page"] { border-bottom-color: transparent; }
+.cc-indicador { position: absolute; height: 2px; background: var(--ouro-medio); pointer-events: none; transition: left 280ms cubic-bezier(.2,.7,.2,1), width 280ms cubic-bezier(.2,.7,.2,1), opacity 200ms ease; }
+
+/* 3 · Traço das abas que escorrega */
+.abas.com-indicador { position: relative; }
+.abas.com-indicador button::after { display: none; }
+.abas.com-indicador .cc-indicador { bottom: -1px; }
+
+/* 4 · Rótulo e título que se desenham */
+.rotulo.desenha::before { transform: scaleY(0); transform-origin: bottom; }
+h2.desenha { position: relative; }
+h2.desenha::after { content: ""; position: absolute; left: 0; bottom: -10px; width: 72px; height: 1px; background: var(--ouro-medio); transform: scaleX(0); transform-origin: left; }
+.rotulo.desenha.visto::before { animation: cc-y 500ms cubic-bezier(.2,.7,.2,1) forwards; }
+h2.desenha.visto::after { animation: cc-x 700ms cubic-bezier(.2,.7,.2,1) 250ms forwards; }
+
+/* 5 · Linhas com filete e deslocamento */
+.painel-aba li a { position: relative; transition: padding-left 250ms ease; }
+.painel-aba li a::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--ouro-medio); transform: scaleX(0); transform-origin: left; transition: transform 350ms cubic-bezier(.2,.7,.2,1); }
+.painel-aba li a:hover, .painel-aba li a:focus-visible { padding-left: 8px; }
+.painel-aba li a:hover::after, .painel-aba li a:focus-visible::after { transform: scaleX(1); }
+
+/* 6 · Mais que gira e vira menos */
+.sinal.cruz { position: relative; display: inline-block; width: 14px; height: 14px; flex: none; transition: transform 300ms cubic-bezier(.2,.7,.2,1); }
+.sinal.cruz::before, .sinal.cruz::after { content: ""; position: absolute; left: 0; right: 0; top: 6.5px; height: 1px; background: var(--bronze); }
+.sinal.cruz::after { transform: rotate(90deg); transition: transform 300ms cubic-bezier(.2,.7,.2,1); }
+[aria-expanded="true"] > .sinal.cruz { transform: rotate(180deg); }
+[aria-expanded="true"] > .sinal.cruz::after { transform: rotate(0deg); }
+
+/* 7 · Copiar número */
+.cc-copiar { position: relative; overflow: hidden; display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; margin-left: 8px; border: 1px solid rgba(255,255,255,.45); border-radius: 4px; background: none; color: #fff; font: 500 13px/18px var(--f-texto); cursor: pointer; vertical-align: middle; }
+.cc-copiar:hover { border-color: var(--ouro-claro); }
+.cc-copiar .ok { position: absolute; inset: 0; display: grid; place-items: center; background: var(--ouro-claro); color: var(--azul-profundo); transform: translateY(100%); transition: transform 250ms cubic-bezier(.2,.7,.2,1); }
+.cc-copiar.feito .ok { transform: none; }
+.cc-linha-numero { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; }
+.cc-status { font-size: 13px; color: var(--ouro-claro); min-height: 20px; }
+
+/* 8 · Campo que confirma */
+.cc-caixa { position: relative; display: block; }
+.cc-caixa input { padding-right: 44px !important; }
+.cc-caixa svg { position: absolute; right: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; pointer-events: none; }
+.cc-caixa path { fill: none; stroke: var(--sucesso); stroke-width: 2; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 300ms ease-out; }
+.campo.valido .cc-caixa path { stroke-dashoffset: 0; }
+.campo.valido input:not([aria-invalid="true"]) { border-color: var(--sucesso); }
+
+/* 9 · Brilho único no botão principal da primeira tela */
+.cc-brilho { position: relative; overflow: hidden; }
+.cc-brilho::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(211,186,138,.5), transparent); transform: skewX(-20deg); pointer-events: none; }
+.cc-brilho.brilha::after { animation: cc-brilho 900ms ease-out 1; }
+.btn .cc-seta { display: inline-block; transition: transform 250ms ease; }
+.btn:hover .cc-seta { transform: translateX(4px); }
+
+@keyframes cc-x { to { transform: scaleX(1); } }
+@keyframes cc-y { to { transform: scaleY(1); } }
+@keyframes cc-brilho { to { left: 130%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-leitura { display: none; }
+  .rotulo.desenha::before, h2.desenha::after { transform: none; animation: none !important; }
+  .cc-indicador, .painel-aba li a, .sinal.cruz, .sinal.cruz::after, .cc-copiar .ok, .cc-caixa path { transition: none; }
+  .cc-brilho::after { display: none; }
+}
+
+/* 10 · Fio que costura as etapas (seções escuras com .passos) */
+.passos.costura-lista { display: grid; grid-template-columns: 1fr; gap: clamp(72px, 16vh, 160px); position: relative; padding-block: 24px; }
+.passos.costura-lista::before, .passos.costura-lista::after, .passos.costura-lista li::before { display: none; }
+.passos.costura-lista li { width: min(380px, 74%); padding: 0; gap: 6px; position: relative; z-index: 1; }
+.passos.costura-lista li:nth-child(even) { justify-self: end; }
+.passos.costura-lista .n { font: 600 11px/16px var(--f-texto); letter-spacing: .14em; text-transform: uppercase; color: var(--ouro-claro); }
+.passos.costura-lista .n::before { content: "Etapa "; }
+.passos.costura-lista b { font: 500 clamp(26px, 3vw, 34px)/1.1 var(--f-titulo); color: #fff; }
+.passos.costura-lista span:not(.n) { color: #C9D1DC; font-size: 16px; line-height: 24px; }
+.cc-fio { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 0; }
+.cc-fio path { fill: none; stroke: var(--ouro-claro); stroke-width: 1.5; }
+.cc-fio circle { fill: var(--azul-profundo); stroke: var(--ouro-claro); stroke-width: 1; transition: fill 250ms ease; }
+.cc-fio circle.on { fill: var(--ouro-claro); }
+@media (prefers-reduced-motion: reduce) { .cc-fio path { stroke-dashoffset: 0 !important; } .cc-fio circle { fill: var(--ouro-claro); } }
+.cc-costura { position: relative; }
+
+@media (max-width: 759px) {
+  .passos.costura-lista { gap: 56px; }
+  .passos.costura-lista li, .passos.costura-lista li:nth-child(even) { width: auto; justify-self: stretch; padding-left: 32px; }
+}
+
+/* 12 · Transição E: curva dourada na entrada das seções azuis que vêm depois de uma clara */
+.cc-entrada { position: relative; padding-top: 150px !important; }
+.cc-curva { position: absolute; left: 0; top: 0; width: 100%; height: 110px; pointer-events: none; overflow: visible; }
+.cc-curva path { fill: none; stroke: var(--ouro-claro); stroke-width: 1.5; }
+.cc-entrada > .wrap { transition: none; }
+@media (max-width: 759px) { .cc-entrada { padding-top: 110px !important; } .cc-curva { height: 70px; } }
+@media (prefers-reduced-motion: reduce) { .cc-curva path { stroke-dashoffset: 0 !important; } .cc-entrada > .wrap { transform: none !important; opacity: 1 !important; } }
+
+/* 13 · Botão fixo do WhatsApp
+   Aparece depois da primeira tela e some quando outro botão de WhatsApp, o rodapé ou o menu estão à vista,
+   para não cobrir a leitura nem repetir o que já está na tela. */
+.cc-wa-fixo {
+  position: fixed; z-index: 35;
+  right: max(20px, env(safe-area-inset-right, 0px));
+  bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 16px));
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 52px; padding: 12px 18px 12px 14px; border-radius: 4px;
+  background: var(--azul); color: #fff; text-decoration: none;
+  font: 500 15px/20px var(--f-texto);
+  border: 1px solid rgba(211,186,138,.7);
+  box-shadow: 0 8px 24px rgba(24,39,61,.22);
+  opacity: 0; transform: translateY(12px); visibility: hidden;
+  transition: opacity 220ms ease, transform 220ms ease, visibility 0s linear 220ms, background-color 180ms ease;
+}
+.cc-wa-fixo.visivel { opacity: 1; transform: none; visibility: visible; transition: opacity 220ms ease, transform 220ms ease, visibility 0s, background-color 180ms ease; }
+.cc-wa-fixo:hover { background: var(--azul-hover); color: #fff; }
+.cc-wa-fixo:focus-visible { outline: 2px solid var(--ouro-claro); outline-offset: 3px; }
+.cc-wa-fixo svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--ouro-claro); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 759px) {
+  /* no celular, só o ícone, num quadrado de 52px no canto */
+  .cc-wa-fixo { padding: 0; width: 52px; justify-content: center; }
+  .cc-wa-fixo .txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+body.menu-aberto .cc-wa-fixo { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .cc-wa-fixo, .cc-wa-fixo.visivel { transition: none; transform: none; } }
+/* Ícone oficial do WhatsApp, em verde, para ser reconhecido de imediato */
+.cc-wa-fixo svg.wa-logo { fill: #25D366; stroke: none; width: 24px; height: 24px; }
+@media (max-width: 759px) { .cc-wa-fixo svg.wa-logo { width: 26px; height: 26px; } }

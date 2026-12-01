@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Solicitar proposta · Capital Compliance</title>
+<meta name="description" content="Peça uma proposta por escrito à Capital Compliance. Nome, um meio de contato e o assunto bastam para começar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/exemplos.css">
+<link rel="stylesheet" href="assets/detalhes.css">
+</head>
+<body data-pagina="proposta">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<div data-inc="topo"></div>
+
+<main id="conteudo">
+  <section class="x-topo escuro" aria-labelledby="t-proposta">
+    <div class="wrap">
+      <span class="rotulo entra">Proposta por escrito</span>
+      <h1 id="t-proposta" class="entra">Solicitar proposta</h1>
+      <p class="sub entra" style="animation-delay:120ms">Três campos bastam. Retornamos pelo canal que você escolher.</p>
+    </div>
+  </section>
+
+  <section class="secao" style="padding-top:48px; border-top:0">
+    <div class="wrap form-layout">
+      <form class="form" id="form-proposta" novalidate aria-describedby="obrigatorios">
+        <p id="obrigatorios" class="legenda">Todos os campos são obrigatórios, exceto os marcados como opcionais.</p>
+        <div class="resumo-erros" id="resumo-erros" tabindex="-1" role="alert" hidden></div>
+
+        <div class="campo">
+          <label for="nome">Seu nome</label>
+          <input type="text" id="nome" name="nome" autocomplete="name" aria-describedby="nome-erro">
+          <p class="erro" id="nome-erro" hidden></p>
+        </div>
+
+        <fieldset class="campo">
+          <legend>Como prefere receber o retorno?</legend>
+          <div class="opcoes">
+            <label for="retorno-wa"><input type="radio" id="retorno-wa" name="retorno" value="whatsapp" checked> WhatsApp</label>
+            <label for="retorno-email"><input type="radio" id="retorno-email" name="retorno" value="email"> E-mail</label>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="contato" id="rotulo-contato">Seu WhatsApp com DDD</label>
+          <p class="dica" id="dica-contato">Só números, com DDD. Usaremos só para responder a este pedido.</p>
+          <input type="tel" id="contato" name="contato" autocomplete="tel-national" inputmode="tel" aria-describedby="dica-contato contato-erro">
+          <p class="erro" id="contato-erro" hidden></p>
+        </div>
+
+        <div class="campo">
+          <label for="assunto">Sobre o que você quer conversar?</label>
+          <select id="assunto" name="assunto" aria-describedby="assunto-erro">
+            <option value="">Escolha uma opção</option>
+            <option value="contabilidade-mensal">Contabilidade mensal e folha</option>
+            <option value="abertura">Abrir uma empresa</option>
+            <option value="troca">Trocar de contador</option>
+            <option value="bpo-financeiro">Rotina financeira (BPO financeiro)</option>
+            <option value="credito-tributario">Impostos pagos a mais (recuperação tributária)</option>
+            <option value="holding">Patrimônio e sucessão (holdings)</option>
+            <option value="juridico">Contratos e assessoria jurídica</option>
+            <option value="compliance">Compliance, governança e riscos</option>
+            <option value="auditoria-pericia">Auditoria ou perícia contábil</option>
+            <option value="nao-sei">Ainda não sei</option>
+          </select>
+          <p class="erro" id="assunto-erro" hidden></p>
+        </div>
+
+        <div class="campo">
+          <label for="empresa">Empresa <span class="opcional">(opcional)</span></label>
+          <input type="text" id="empresa" name="empresa" autocomplete="organization">
+        </div>
+
+        <div class="campo">
+          <label for="detalhes">Algo que devemos saber antes de retornar? <span class="opcional">(opcional)</span></label>
+          <p class="dica" id="dica-detalhes">Não envie documentos, senhas ou dados fiscais por aqui.</p>
+          <textarea id="detalhes" name="detalhes" aria-describedby="dica-detalhes" maxlength="1000"></textarea>
+        </div>
+
+        <p class="legenda">Usamos estes dados só para responder ao seu pedido. Saiba mais em <a href="privacidade.html">Privacidade e dados pessoais</a>.</p>
+
+        <div class="acoes"><button class="btn btn-principal" type="submit" id="enviar">Enviar pedido de proposta</button></div>
+
+        <div class="resultado" id="resultado" tabindex="-1" role="status" aria-live="polite" hidden></div>
+      </form>
+
+      <aside class="lateral" aria-label="Sobre o pedido">
+        <div class="bloco">
+          <h2 class="subt">O que acontece depois</h2>
+          <ol class="sequencia" style="grid-template-columns:1fr; gap:0">
+            <li style="padding:0 0 20px 28px"><span class="num"></span><p>A área responsável retorna pelo canal escolhido.</p></li>
+            <li style="padding:0 0 20px 28px"><span class="num"></span><p>Conversamos para entender o caso.</p></li>
+            <li style="padding:0 0 0 28px"><span class="num"></span><p>Você recebe a proposta por escrito, com valores e reajuste.</p></li>
+          </ol>
+          <span class="nota-revisao">Quem recebe os pedidos e em quanto tempo responde <mark class="confirmar">[confirmar com a Capital Compliance]</mark>. Não publicar prazo sem confirmação.</span>
+        </div>
+        <div class="bloco">
+          <h2 class="subt">Prefere conversar agora?</h2>
+          <p>Fale com a contabilidade pelo WhatsApp: <span data-contato="contabilidade"></span>.</p>
+          <div class="acoes"><a class="btn btn-secundario" data-wa data-wa-msg="Olá, vim pelo site da Capital Account e gostaria de pedir uma proposta." href="#">Falar pelo WhatsApp</a></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div data-inc="rodape"></div>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/exemplos.js"></script>
+<script src="assets/detalhes.js"></script>
+</body>
+</html>
