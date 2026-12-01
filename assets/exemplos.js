@@ -73,7 +73,7 @@
     } else {
       // Animação contínua com requestAnimationFrame (60 fps), guiada pelo tempo e não por passos fixos.
       // Cada quarto do anel desacelera ao chegar na rotina; no fim, segura "Mês fechado", esmaece e recomeça.
-      var QUARTO = 2300, SEGURA = 1700, SOME = 600;
+      var QUARTO = 1500, SEGURA = 1700, SOME = 500;   // cada rotina leva 1,5 s (antes 2,3 s)
       var CICLO = QUARTO * 4 + SEGURA + SOME;
       var suave = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
       var etapaAtual = -1, pctAtual = -1, inicio = null, visivel = true, pausadoEm = 0;
