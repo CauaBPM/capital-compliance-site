@@ -316,3 +316,6 @@
 .ciclo-marca.pulso { animation: cc-pulso 600ms ease-out; }
 @keyframes cc-pulso { 0% { transform: scale(1); } 40% { transform: scale(1.7); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .ciclo-marca.pulso { animation: none; } .ciclo-tit { transition: none; } }
+
+/* Faixa de contato: os dois WhatsApp iguais; "Copiar" com a mesma fonte e altura */
+.cc-acoes .cc-copiar { font: 500 15px/20px var(--f-texto); min-height: 44px; padding: 10px 18px; border-color: rgba(255,255,255,.6); }
