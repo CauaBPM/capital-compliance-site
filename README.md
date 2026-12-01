@@ -1,8 +1,7 @@
-# Capital Compliance — protótipo do site
+# Capital Compliance — site
 
-Protótipo para revisão interna. Não é o site oficial.
+Site estático publicado no GitHub Pages.
 
-- Formulário de proposta sem envio conectado (`assets/config.js` → `formEndpoint`).
-- Contatos copiados do site atual, a confirmar.
-- Itens marcados como `[confirmar com a Capital Compliance]` dependem do escritório.
-- Páginas com `noindex` e `robots.txt` bloqueando buscadores.
+- Para ver as pendências de revisão, abra qualquer página com `?revisao=1` no endereço.
+- Formulário de proposta sem envio conectado (`assets/config.js` → `formEndpoint`); o visitante é orientado a usar o WhatsApp.
+- Páginas com `noindex` e `robots.txt` bloqueando buscadores até a versão final.

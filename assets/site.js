@@ -13,10 +13,13 @@
     return "https://wa.me/" + l.numero + "?text=" + encodeURIComponent(texto);
   }
 
-  /* ---------- Barra do protótipo e modo revisão ---------- */
-  var revisao = true;
-  try { var salvo = localStorage.getItem("cc-revisao"); if (salvo !== null) revisao = salvo === "1"; } catch (e) {}
+  /* ---------- Barra do protótipo e modo revisão ----------
+     Desligados por padrão. Para revisar, abra qualquer página com ?revisao=1 no endereço:
+     aparecem a barra amarela e as marcas [confirmar com a Capital Compliance]. */
+  var pedirRevisao = /(^|[?&])revisao=1(&|$)/.test(location.search.slice(1));
+  var revisao = pedirRevisao;
   document.body.classList.toggle("modo-revisao", revisao);
+  if (pedirRevisao) {
   var barra = document.createElement("div");
   barra.className = "barra-prototipo";
   barra.setAttribute("role", "region");
@@ -30,8 +33,8 @@
   document.body.insertBefore(barra, document.body.firstChild);
   barra.querySelector("#alternar-revisao").addEventListener("change", function (ev) {
     document.body.classList.toggle("modo-revisao", ev.target.checked);
-    try { localStorage.setItem("cc-revisao", ev.target.checked ? "1" : "0"); } catch (e) {}
   });
+  }
 
   /* ---------- Cabeçalho ---------- */
   var links = [
@@ -276,10 +279,10 @@
       setTimeout(function () {
         restaurar();
         mostrarResultado("pendente",
-          "<h2>Envio ainda não conectado</h2>" +
-          "<p>Os campos estão corretos, mas este protótipo não envia dados. <b>Nada foi enviado.</b></p>" +
-          "<p>Antes do lançamento, defina quem recebe os pedidos e configure <code>formEndpoint</code> em <code>assets/config.js</code>. " +
-          'Enquanto isso, fale pelo <a data-wa-dinamico href="' + waLink(null, "Olá, vim pelo site da Capital Account e gostaria de pedir uma proposta.") + '" target="_blank" rel="noopener">WhatsApp da contabilidade</a>.</p>');
+          "<h2>Envio pelo site indisponível no momento</h2>" +
+          "<p>Seu pedido <b>não foi enviado</b>. Para pedir sua proposta agora, fale com a gente pelo WhatsApp.</p>" +
+          "<p>" +
+          '<a data-wa-dinamico href="' + waLink(null, "Olá, vim pelo site da Capital Account e gostaria de pedir uma proposta.") + '" target="_blank" rel="noopener">Pedir proposta pelo WhatsApp →</a></p>');
       }, 400);
       return;
     }
