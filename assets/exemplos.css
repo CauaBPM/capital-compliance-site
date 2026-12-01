@@ -356,3 +356,16 @@
 @keyframes cc-engrossa { 0% { stroke-width: 2; } 35% { stroke-width: 5; } 100% { stroke-width: 2; } }
 .ciclo-tit { transform-box: fill-box; transform-origin: center; }
 @media (prefers-reduced-motion: reduce) { .ciclo-mes.fechou * { animation: none !important; } }
+
+/* Vendas: frase de segurança sob os botões da primeira tela */
+.cc-garantia { font-size: 14px; line-height: 20px; color: #C9D1DC; margin-top: -8px; }
+.cc-garantia::before { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--ouro-claro); margin-right: 10px; vertical-align: middle; }
+
+/* Vendas: motivos para escolher, em três colunas numeradas com filete */
+.cc-motivos { border-top: 1px solid var(--linha); }
+.cc-motivos-lista { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: m; }
+.cc-motivos-lista li { counter-increment: m; display: grid; gap: 8px; align-content: start; padding-top: 20px; border-top: 1px solid var(--azul); position: relative; }
+.cc-motivos-lista li::before { content: counter(m, decimal-leading-zero); font: 500 15px/20px var(--f-texto); color: var(--bronze); }
+.cc-motivos-lista b { font: 500 24px/30px var(--f-titulo); color: var(--azul); }
+.cc-motivos-lista p { color: var(--grafite); }
+@media (max-width: 860px) { .cc-motivos-lista { grid-template-columns: 1fr; gap: 24px; } }

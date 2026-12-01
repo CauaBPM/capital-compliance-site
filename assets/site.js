@@ -14,9 +14,13 @@
   var pagina = document.body.getAttribute("data-pagina") || "inicio";
   var CONF = "";
 
+  // Código de origem no fim da mensagem: a equipe vê de qual página o contato veio
+  // e consegue contar, por mês, quantas conversas cada página gerou (sem ferramenta de rastreio).
+  function origem() { return "[site: " + pagina + "]"; }
+  window.CC_origem = origem;
   function waLink(linha, msg) {
     var l = C.whatsapp.linhas[linha || C.whatsapp.principal];
-    var texto = msg || "Olá, vim pelo site da Capital Account e gostaria de conversar.";
+    var texto = (msg || "Olá, vim pelo site da Capital Account e gostaria de conversar.") + "\n\n" + origem();
     return "https://wa.me/" + l.numero + "?text=" + encodeURIComponent(texto);
   }
 
@@ -83,7 +87,7 @@
       '<footer class="rodape escuro"><div class="wrap"><div class="rodape-colunas">' +
       '<div><a class="logo logo-img logo-rodape" href="index.html"><img src="assets/logo-branco.png" alt="Capital Compliance, página inicial" width="1024" height="355"></a>' +
       "<p>Contábil e jurídico no mesmo caso, em Vila Velha/ES.</p></div>" +
-      '<div><h2>Serviços</h2><ul><li><a href="contabilidade-mensal.html">Contabilidade e folha</a></li><li><a href="servicos.html#rotina">Abertura de empresa</a></li><li><a href="servicos.html#tributario">Recuperação tributária</a></li><li><a href="servicos.html#patrimonio">Holdings</a></li>' +
+      '<div><h2>Serviços</h2><ul><li><a href="contabilidade-mensal.html">Contabilidade e folha</a></li><li><a href="abrir-empresa.html">Abertura de empresa</a></li><li><a href="recuperacao-tributaria.html">Recuperação tributária</a></li><li><a href="servicos.html#patrimonio">Holdings</a></li>' +
       '<li><a class="rodape-mais" href="servicos.html">Todos os serviços →</a></li></ul></div>' +
       '<div><h2>WhatsApp</h2><ul class="rodape-contatos">' +
       '<li><span>Contabilidade</span><a data-wa data-wa-linha="contabilidade" href="#">' + C.whatsapp.linhas.contabilidade.exibicao + "</a></li>" +
