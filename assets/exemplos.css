@@ -343,3 +343,6 @@
     -webkit-mask-composite: source-over; mask-composite: add;
   }
 }
+
+/* Primeira tela sem arco: a passagem para os serviços usa a mesma curva com fio dourado das outras seções */
+.x-hero.escuro { border-radius: 0 !important; }
