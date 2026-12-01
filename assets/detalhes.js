@@ -327,7 +327,12 @@ window.addEventListener("load", function () { window.dispatchEvent(new Event("sc
     fios.forEach(function (f) {
       if (reduzido) { f.fio.style.strokeDashoffset = 0; return; }
       var top = f.el.getBoundingClientRect().top;
-      var p = Math.max(0, Math.min(1, (H - top) / (H * 0.45)));   // desenha enquanto entra na tela
+      // Quanto falta rolar até o fim da página: perto do rodapé não dá para subir 45% da tela,
+      // então a distância exigida encolhe para o fio sempre se completar ao chegar no fim.
+      var docH = document.documentElement.scrollHeight;
+      var topoNoFim = top + window.scrollY - (docH - H);
+      var percurso = Math.max(1, Math.min(H * 0.45, H - topoNoFim - 4));
+      var p = Math.max(0, Math.min(1, (H - top) / percurso));
       f.fio.style.strokeDashoffset = f.L * (1 - p);
     });
   }
