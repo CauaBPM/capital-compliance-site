@@ -356,3 +356,6 @@ fieldset.campo { border: 0; margin: 0; padding: 0; }
 }
 html:focus-within { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:focus-within { scroll-behavior: auto; } }
+
+/* Campo-armadilha do formulário: fora da tela, sem afetar leitores de tela (aria-hidden) */
+.cc-armadilha { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

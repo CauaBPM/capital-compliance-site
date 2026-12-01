@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Solicitar proposta · Capital Compliance</title>
@@ -9,9 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261201102605">
-<link rel="stylesheet" href="assets/exemplos.css?v=20261201102605">
-<link rel="stylesheet" href="assets/detalhes.css?v=20261201102605">
+<link rel="stylesheet" href="assets/site.css?v=20261201153305">
+<link rel="stylesheet" href="assets/exemplos.css?v=20261201153305">
+<link rel="stylesheet" href="assets/detalhes.css?v=20261201153305">
 </head>
 <body data-pagina="proposta">
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -29,12 +31,14 @@
   <section class="secao" style="padding-top:48px; border-top:0">
     <div class="wrap form-layout">
       <form class="form" id="form-proposta" novalidate aria-describedby="obrigatorios">
+        <!-- Campo-armadilha contra robôs de spam: invisível para pessoas; se vier preenchido, o envio é ignorado -->
+        <div class="cc-armadilha" aria-hidden="true"><label for="site-empresa">Não preencha este campo</label><input type="text" id="site-empresa" name="site" tabindex="-1" autocomplete="off"></div>
         <p id="obrigatorios" class="legenda">Todos os campos são obrigatórios, exceto os marcados como opcionais.</p>
         <div class="resumo-erros" id="resumo-erros" tabindex="-1" role="alert" hidden></div>
 
         <div class="campo">
           <label for="nome">Seu nome</label>
-          <input type="text" id="nome" name="nome" autocomplete="name" aria-describedby="nome-erro">
+          <input type="text" id="nome" name="nome" autocomplete="name" maxlength="120" aria-describedby="nome-erro">
           <p class="erro" id="nome-erro" hidden></p>
         </div>
 
@@ -49,7 +53,7 @@
         <div class="campo">
           <label for="contato" id="rotulo-contato">Seu WhatsApp com DDD</label>
           <p class="dica" id="dica-contato">Só números, com DDD. Usaremos só para responder a este pedido.</p>
-          <input type="tel" id="contato" name="contato" autocomplete="tel-national" inputmode="tel" aria-describedby="dica-contato contato-erro">
+          <input type="tel" id="contato" name="contato" autocomplete="tel-national" inputmode="tel" maxlength="120" aria-describedby="dica-contato contato-erro">
           <p class="erro" id="contato-erro" hidden></p>
         </div>
 
@@ -73,7 +77,7 @@
 
         <div class="campo">
           <label for="empresa">Empresa <span class="opcional">(opcional)</span></label>
-          <input type="text" id="empresa" name="empresa" autocomplete="organization">
+          <input type="text" id="empresa" name="empresa" autocomplete="organization" maxlength="120">
         </div>
 
         <div class="campo">
@@ -97,8 +101,7 @@
             <li style="padding:0 0 20px 28px"><span class="num"></span><p>Conversamos para entender o caso.</p></li>
             <li style="padding:0 0 0 28px"><span class="num"></span><p>Você recebe a proposta por escrito, com valores e reajuste.</p></li>
           </ol>
-          <span class="nota-revisao">Quem recebe os pedidos e em quanto tempo responde <mark class="confirmar">[confirmar com a Capital Compliance]</mark>. Não publicar prazo sem confirmação.</span>
-        </div>
+          </div>
         <div class="bloco">
           <h2 class="subt">Prefere conversar agora?</h2>
           <p>Fale com a contabilidade pelo WhatsApp: <span data-contato="contabilidade"></span>.</p>
@@ -110,9 +113,9 @@
 </main>
 
 <div data-inc="rodape"></div>
-<script src="assets/config.js?v=20261201102605"></script>
-<script src="assets/site.js?v=20261201102605"></script>
-<script src="assets/exemplos.js?v=20261201102605"></script>
-<script src="assets/detalhes.js?v=20261201102605"></script>
+<script src="assets/config.js?v=20261201153305"></script>
+<script src="assets/site.js?v=20261201153305"></script>
+<script src="assets/exemplos.js?v=20261201153305"></script>
+<script src="assets/detalhes.js?v=20261201153305"></script>
 </body>
 </html>

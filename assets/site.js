@@ -3,9 +3,16 @@
    Na implementação final, use o sistema de templates do CMS/framework escolhido. */
 (function () {
   "use strict";
+  // Impede que o site seja exibido dentro de outro site (clickjacking).
+  // O GitHub Pages não permite o cabeçalho X-Frame-Options, então a proteção é feita aqui.
+  if (window.top !== window.self) {
+    try { window.top.location.replace(window.self.location.href); }
+    catch (e) { document.documentElement.style.display = "none"; }
+    return;
+  }
   var C = window.CC_CONFIG;
   var pagina = document.body.getAttribute("data-pagina") || "inicio";
-  var CONF = '<mark class="confirmar">[confirmar com a Capital Compliance]</mark>';
+  var CONF = "";
 
   function waLink(linha, msg) {
     var l = C.whatsapp.linhas[linha || C.whatsapp.principal];
@@ -15,7 +22,7 @@
 
   /* ---------- Barra do protótipo e modo revisão ----------
      Desligados por padrão. Para revisar, abra qualquer página com ?revisao=1 no endereço:
-     aparecem a barra amarela e as marcas [confirmar com a Capital Compliance]. */
+     aparecem a barra amarela e as marcas de pendência. */
   var pedirRevisao = /(^|[?&])revisao=1(&|$)/.test(location.search.slice(1));
   var revisao = pedirRevisao;
   document.body.classList.toggle("modo-revisao", revisao);
@@ -84,8 +91,7 @@
       '<li><span>E-mail</span><span class="rodape-email">' + C.email + "</span></li></ul></div>" +
       '<div><h2>Endereço</h2><p>' + C.endereco.linha1 + "<br>" + C.endereco.linha2 + '</p><p style="margin-top:8px"><a href="' + C.endereco.mapa + '" target="_blank" rel="noopener">Abrir no mapa →</a></p></div>' +
       "</div>" +
-      '<div class="rodape-base"><span>© 2026 Capital Compliance · <a href="privacidade.html">Privacidade e dados pessoais</a></span>' +
-      '<span class="so-revisao">Razão social, CNPJ, CRC-ES, OAB/ES e redes sociais ' + CONF + "</span></div></div></footer>";
+      '<div class="rodape-base"><span>© 2026 Capital Compliance · <a href="privacidade.html">Privacidade e dados pessoais</a></span>' + "</div></div></footer>";
   }
 
   /* ---------- Links de WhatsApp a partir da configuração ---------- */
@@ -243,8 +249,14 @@
     resultado.focus();
   }
 
+  var ultimoEnvio = 0;
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
+    // Robô de spam: preencheu o campo invisível. Não envia nada e não mostra erro.
+    var armadilha = document.getElementById("site-empresa");
+    if (armadilha && armadilha.value) return;
+    // Evita envios repetidos em sequência (duplo clique ou insistência)
+    if (Date.now() - ultimoEnvio < 15000 && C.formEndpoint) return;
     resultado.hidden = true;
     var erros = validar();
     if (erros.length) {
@@ -291,7 +303,7 @@
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         restaurar();
-        form.reset();
+        form.reset(); ultimoEnvio = Date.now();
         ajustarContato();
         var quando = new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
         mostrarResultado("ok",
