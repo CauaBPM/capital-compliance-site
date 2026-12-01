@@ -325,3 +325,21 @@
   .cc-canais li { grid-template-columns: 1fr auto; }
   .cc-area { grid-column: 1 / -1; }
 }
+
+/* Divisória da primeira tela: arco largo e baixo no pé do azul (opção 2, menos curvada) */
+.x-hero.escuro { border-radius: 0 0 50% 50% / 0 0 48px 48px; }
+@media (max-width: 759px) { .x-hero.escuro { border-radius: 0 0 50% 50% / 0 0 24px 24px; } }
+/* A foto também some para baixo, antes do arco, sem corte seco */
+.x-hero.escuro::before {
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.38) 40%, rgba(0,0,0,.12) 75%, transparent 100%), linear-gradient(180deg, #000 55%, transparent 96%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(90deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.38) 40%, rgba(0,0,0,.12) 75%, transparent 100%), linear-gradient(180deg, #000 55%, transparent 96%);
+          mask-composite: intersect;
+}
+@media (max-width: 759px) {
+  .x-hero.escuro::before {
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.2) 55%, transparent 100%);
+            mask-image: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.2) 55%, transparent 100%);
+    -webkit-mask-composite: source-over; mask-composite: add;
+  }
+}
