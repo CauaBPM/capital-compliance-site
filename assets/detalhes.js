@@ -319,12 +319,15 @@ window.addEventListener("load", function () { window.dispatchEvent(new Event("sc
     div.appendChild(svg);
     b.parentNode.insertBefore(div, b);
     var fio = svg.querySelector(".fio");
-    var L = fio.getTotalLength(); fio.style.strokeDasharray = L;
-    fios.push({ el: div, fio: fio, L: L });
+    // O traço usa espessura fixa na tela (non-scaling-stroke), então o tracejado também é medido em pixels de tela:
+    // converte o comprimento do desenho (largura 1000) para a largura real da faixa.
+    fios.push({ el: div, svg: svg, fio: fio, L0: fio.getTotalLength(), L: 0 });
   }
   function quadro() {
     var H = window.innerHeight;
     fios.forEach(function (f) {
+      var Lp = Math.ceil(f.L0 * (f.svg.getBoundingClientRect().width / 1000)) + 20;
+      if (Lp !== f.L) { f.L = Lp; f.fio.style.strokeDasharray = Lp + " " + Lp; }
       if (reduzido) { f.fio.style.strokeDashoffset = 0; return; }
       var top = f.el.getBoundingClientRect().top;
       // Quanto falta rolar até o fim da página: perto do rodapé não dá para subir 45% da tela,
