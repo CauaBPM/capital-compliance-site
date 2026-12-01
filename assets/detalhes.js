@@ -333,6 +333,7 @@ window.addEventListener("load", function () { window.dispatchEvent(new Event("sc
       var topoNoFim = top + window.scrollY - (docH - H);
       var percurso = Math.max(1, Math.min(H * 0.45, H - topoNoFim - 4));
       var p = Math.max(0, Math.min(1, (H - top) / percurso));
+      if (window.scrollY + H >= docH - 8 && top < H) p = 1;   // chegou ao fim da página: fecha o fio que estiver à vista
       f.fio.style.strokeDashoffset = f.L * (1 - p);
     });
   }
