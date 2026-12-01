@@ -346,3 +346,13 @@
 
 /* Primeira tela sem arco: a passagem para os serviços usa a mesma curva com fio dourado das outras seções */
 .x-hero.escuro { border-radius: 0 !important; }
+
+/* Anel do mês: animação ao completar ("Mês fechado"), variação A: ondas + traço que engrossa */
+.ciclo-onda { fill: none; stroke: var(--ouro-claro); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ciclo-mes.fechou .ciclo-onda { animation: cc-onda 1300ms cubic-bezier(.2,.7,.2,1) forwards; }
+.ciclo-mes.fechou .ciclo-onda:nth-of-type(2) { animation-delay: 220ms; }
+.ciclo-mes.fechou .ciclo-prog { animation: cc-engrossa 900ms ease-out; }
+@keyframes cc-onda { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.28); } }
+@keyframes cc-engrossa { 0% { stroke-width: 2; } 35% { stroke-width: 5; } 100% { stroke-width: 2; } }
+.ciclo-tit { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .ciclo-mes.fechou * { animation: none !important; } }

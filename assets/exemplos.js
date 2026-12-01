@@ -46,6 +46,17 @@
   var ciclo = document.querySelector(".ciclo-mes");
   if (ciclo) {
     var prog = ciclo.querySelector(".ciclo-prog"), marcas = ciclo.querySelectorAll(".ciclo-marca"), labs = ciclo.querySelectorAll(".ciclo-lab");
+    // Animação de "mês fechado" (variação A): duas ondas douradas saem do anel e o traço engrossa por um instante.
+    var NS = "http://www.w3.org/2000/svg";
+    var ondas = [0, 1].map(function () {
+      var o = document.createElementNS(NS, "circle");
+      o.setAttribute("class", "ciclo-onda"); o.setAttribute("cx", 260); o.setAttribute("cy", 220); o.setAttribute("r", 150);
+      ciclo.insertBefore(o, prog); return o;
+    });
+    var comemorar = function () {
+      ciclo.classList.remove("fechou"); void ciclo.getBoundingClientRect(); ciclo.classList.add("fechou");
+      setTimeout(function () { ciclo.classList.remove("fechou"); }, 1700);
+    };
     var pctTxt = ciclo.querySelector(".ciclo-pct"), titTxt = ciclo.querySelector(".ciclo-tit");
     var etapas = ["Escrituração", "Impostos", "Folha", "Relatório"];
     var desenhar = function (pct) {
@@ -95,6 +106,7 @@
             m.classList.toggle("on", acesa); labs[i].classList.toggle("on", acesa);
           });
           trocarTitulo(etapa >= 4 ? "Mês fechado" : etapa === 0 ? "Início do mês" : etapas[etapa - 1] + " ok");
+          if (etapa === 4) comemorar();
           etapaAtual = etapa;
         }
         requestAnimationFrame(quadro);
