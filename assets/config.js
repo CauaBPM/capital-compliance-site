@@ -14,8 +14,7 @@ window.CC_CONFIG = {
     // Linha que recebe o primeiro contato do site (definido pelo escritório em 30/11/2026).
     principal: "contabilidade",
     linhas: {
-      contabilidade: { rotulo: "Contabilidade", exibicao: "(27) 99692-2398", numero: "5527996922398" },
-      juridico: { rotulo: "Jurídico", exibicao: "(27) 99789-6984", numero: "5527997896984" }
+      contabilidade: { rotulo: "Contabilidade", exibicao: "(27) 99692-2398", numero: "5527996922398" }
     },
     confirmado: false
   },

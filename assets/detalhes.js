@@ -86,7 +86,7 @@
     s.classList.add("cruz");
   });
 
-  /* 7 · Botões "Copiar" da faixa de contato (data-copiar="contabilidade" | "juridico") */
+  /* 7 · Botões "Copiar" da faixa de contato (data-copiar="contabilidade") */
   document.querySelectorAll("[data-copiar]").forEach(function (b) {
     var linha = C.whatsapp.linhas[b.getAttribute("data-copiar")];
     if (!linha) return;

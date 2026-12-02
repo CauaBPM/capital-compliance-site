@@ -114,8 +114,7 @@
       '<div class="painel-menu" id="painel-menu" role="dialog" aria-modal="true" aria-label="Menu" inert>' +
       '<div class="wrap"><ul>' + itens(true) + '<li><a href="proposta.html">Solicitar proposta</a></li></ul>' +
       '<a class="btn btn-principal" data-wa href="#">Falar pelo WhatsApp</a>' +
-      '<div class="contatos-menu legenda"><span>Contabilidade · ' + C.whatsapp.linhas.contabilidade.exibicao + "</span>" +
-      "<span>Jurídico · " + C.whatsapp.linhas.juridico.exibicao + "</span></div>" +
+      '<div class="contatos-menu legenda"><span>Contabilidade · ' + C.whatsapp.linhas.contabilidade.exibicao + "</span></div>" +
       '<button class="btn btn-secundario" type="button" id="fechar-menu">Fechar menu</button></div></div>';
   }
 
@@ -125,12 +124,11 @@
     rodape.outerHTML =
       '<footer class="rodape escuro"><div class="wrap"><div class="rodape-colunas">' +
       '<div><a class="logo logo-img logo-rodape" href="index.html"><img src="assets/logo-branco.png" alt="Capital Compliance, página inicial" width="1024" height="355"></a>' +
-      "<p>Contábil e jurídico no mesmo caso, em Vila Velha/ES.</p></div>" +
-      '<div><h2>Serviços</h2><ul><li><a href="contabilidade-mensal.html">Contabilidade construtiva</a></li><li><a href="abrir-empresa.html">Abertura de empresa</a></li><li><a href="recuperacao-tributaria.html">Recuperação tributária</a></li><li><a href="servicos.html#patrimonio">Holdings</a></li>' +
+      "<p>Contabilidade para a sua empresa, em Vila Velha/ES.</p></div>" +
+      '<div><h2>Serviços</h2><ul><li><a href="contabilidade-mensal.html">Contabilidade construtiva</a></li><li><a href="abrir-empresa.html">Abertura de empresa</a></li><li><a href="recuperacao-tributaria.html">Recuperação tributária</a></li>' +
       '<li><a class="rodape-mais" href="servicos.html">Todos os serviços →</a></li></ul></div>' +
       '<div><h2>WhatsApp</h2><ul class="rodape-contatos">' +
       '<li><span>Contabilidade</span><a data-wa data-wa-linha="contabilidade" href="#">' + C.whatsapp.linhas.contabilidade.exibicao + "</a></li>" +
-      '<li><span>Jurídico</span><a data-wa data-wa-linha="juridico" href="#">' + C.whatsapp.linhas.juridico.exibicao + "</a></li>" +
       '<li><span>E-mail</span><span class="rodape-email">' + C.email + "</span></li></ul></div>" +
       '<div><h2>Endereço</h2><p>' + C.endereco.linha1 + "<br>" + C.endereco.linha2 + '</p><p style="margin-top:8px"><a href="' + C.endereco.mapa + '" target="_blank" rel="noopener">Abrir no mapa →</a></p></div>' +
       "</div>" +
