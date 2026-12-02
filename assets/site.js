@@ -11,6 +11,18 @@
     return;
   }
   var C = window.CC_CONFIG;
+
+  // Medição de visitas (Cloudflare Web Analytics): sem cookies e sem dados pessoais.
+  // Só liga com o token preenchido em config.js e fora do computador local.
+  var token = C.analytics && C.analytics.cloudflareToken;
+  if (token && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    var cf = document.createElement("script");
+    cf.defer = true;
+    cf.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    cf.setAttribute("data-cf-beacon", JSON.stringify({ token: token }));
+    document.head.appendChild(cf);
+  }
+
   var pagina = document.body.getAttribute("data-pagina") || "inicio";
   var CONF = "";
 

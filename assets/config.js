@@ -26,5 +26,8 @@ window.CC_CONFIG = {
     mapa: "https://www.google.com/maps/search/?api=1&query=Rodovia+do+Sol+2070+Royal+Blue+Corporate+Vila+Velha+ES"
   },
   // URL que recebe POST JSON do formulário de proposta. null = não conectado.
-  formEndpoint: null
+  formEndpoint: null,
+  // Cloudflare Web Analytics: cole aqui o token do site (Cloudflare > Web Analytics > Manage site).
+  // null = medição desligada.
+  analytics: { cloudflareToken: "599354405fb5451586ac2f9b6972a021" }
 };
