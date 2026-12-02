@@ -162,7 +162,10 @@
   if (header) {
     var compacto = false;
     var verificar = function () {
-      var c = window.scrollY > 24;
+      // Dois limites (encolhe depois de 48px, volta só abaixo de 8px): ao encolher, a página sobe 24px
+      // e o navegador corrige a rolagem; com um limite só, o topo ficava encolhendo e voltando sem parar.
+      var y = window.scrollY;
+      var c = compacto ? y > 8 : y > 48;
       if (c !== compacto) { compacto = c; header.classList.toggle("compacto", c); }
     };
     window.addEventListener("scroll", verificar, { passive: true });
