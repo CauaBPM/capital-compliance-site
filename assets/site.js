@@ -66,20 +66,25 @@
     ["index.html#perguntas", "Perguntas", ""],
     ["index.html#contato", "Contato", ""]
   ];
-  // Lista de serviços do menu (só a parte contábil, cada um com página própria)
+  // Lista de serviços do menu, em ordem alfabética (só a parte contábil).
+  // Serviços ainda sem página própria (4º item = mensagem) abrem o WhatsApp com o assunto preenchido.
   var servicos = [
-    ["contabilidade-mensal.html", "Contabilidade e folha", "contabilidade-mensal"],
     ["abrir-empresa.html", "Abertura de empresa", "abrir-empresa"],
-    ["trocar-de-contador.html", "Troca de contador", "trocar-de-contador"],
-    ["recuperacao-tributaria.html", "Recuperação tributária", "recuperacao-tributaria"],
-    ["bpo-financeiro.html", "BPO financeiro", "bpo"],
+    ["", "Acompanhamento RT", "", "Olá, vim pelo site da Capital Account e quero saber sobre o acompanhamento da reforma tributária."],
     ["auditoria-contabil.html", "Auditoria contábil", "auditoria-contabil"],
-    ["pericia-contabil.html", "Perícia contábil", "pericia-contabil"]
+    ["", "Benefícios tributários", "", "Olá, vim pelo site da Capital Account e quero saber sobre benefícios tributários."],
+    ["", "Consultoria financeira", "", "Olá, vim pelo site da Capital Account e quero saber sobre consultoria financeira."],
+    ["contabilidade-mensal.html", "Contabilidade construtiva", "contabilidade-mensal"],
+    ["contabilidade-mensal.html#folha", "Folha de pagamento", ""],
+    ["pericia-contabil.html", "Perícia contábil", "pericia-contabil"],
+    ["", "Planejamento tributário", "", "Olá, vim pelo site da Capital Account e quero saber sobre planejamento tributário."],
+    ["recuperacao-tributaria.html", "Recuperação tributária", "recuperacao-tributaria"]
   ];
-  var emServico = servicos.some(function (s) { return s[2] === pagina; });
+  var emServico = servicos.some(function (s) { return s[2] && s[2] === pagina; });
   function subLista() {
     return servicos.map(function (s) {
-      return '<li><a href="' + s[0] + '"' + (s[2] === pagina ? ' aria-current="page"' : "") + ">" + s[1] + "</a></li>";
+      if (s[3]) return '<li><a data-wa data-wa-msg="' + s[3] + '" href="#">' + s[1] + "</a></li>";
+      return '<li><a href="' + s[0] + '"' + (s[2] && s[2] === pagina ? ' aria-current="page"' : "") + ">" + s[1] + "</a></li>";
     }).join("");
   }
   var seta = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
