@@ -66,10 +66,32 @@
     ["index.html#perguntas", "Perguntas", ""],
     ["index.html#contato", "Contato", ""]
   ];
-  function itens() {
-    return links.map(function (l) {
-      var atual = (l[2] && pagina === l[2]) ? ' aria-current="page"' : "";
-      return '<li><a href="' + l[0] + '"' + atual + ">" + l[1] + "</a></li>";
+  // Lista de serviços do menu (só a parte contábil, cada um com página própria)
+  var servicos = [
+    ["contabilidade-mensal.html", "Contabilidade e folha", "contabilidade-mensal"],
+    ["abrir-empresa.html", "Abertura de empresa", "abrir-empresa"],
+    ["trocar-de-contador.html", "Troca de contador", "trocar-de-contador"],
+    ["recuperacao-tributaria.html", "Recuperação tributária", "recuperacao-tributaria"],
+    ["bpo-financeiro.html", "BPO financeiro", "bpo"],
+    ["auditoria-contabil.html", "Auditoria contábil", "auditoria-contabil"],
+    ["pericia-contabil.html", "Perícia contábil", "pericia-contabil"]
+  ];
+  var emServico = servicos.some(function (s) { return s[2] === pagina; });
+  function subLista() {
+    return servicos.map(function (s) {
+      return '<li><a href="' + s[0] + '"' + (s[2] === pagina ? ' aria-current="page"' : "") + ">" + s[1] + "</a></li>";
+    }).join("");
+  }
+  var seta = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function itens(movel) {
+    return links.map(function (l, i) {
+      var atual = (l[2] && (pagina === l[2] || (i === 0 && emServico))) ? ' aria-current="page"' : "";
+      var a = '<a href="' + l[0] + '"' + atual + ">" + l[1] + "</a>";
+      if (i !== 0) return "<li>" + a + "</li>";
+      if (movel) return '<li class="tem-sub-movel">' + a + '<ul class="sub-movel">' + subLista() + "</ul></li>";
+      return '<li class="tem-sub">' + a +
+        '<button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-servicos" aria-label="Mostrar a lista de serviços">' + seta + "</button>" +
+        '<div class="sub-menu" id="sub-servicos"><ul>' + subLista() + '</ul><a class="sub-todos" href="servicos.html">Todos os serviços →</a></div></li>';
     }).join("");
   }
   var principal = C.whatsapp.linhas[C.whatsapp.principal];
@@ -85,7 +107,7 @@
       '<button class="btn btn-principal" type="button" id="botao-menu" aria-expanded="false" aria-controls="painel-menu">Menu</button>' +
       "</div></div></header>" +
       '<div class="painel-menu" id="painel-menu" role="dialog" aria-modal="true" aria-label="Menu" inert>' +
-      '<div class="wrap"><ul>' + itens() + '<li><a href="proposta.html">Solicitar proposta</a></li></ul>' +
+      '<div class="wrap"><ul>' + itens(true) + '<li><a href="proposta.html">Solicitar proposta</a></li></ul>' +
       '<a class="btn btn-principal" data-wa href="#">Falar pelo WhatsApp</a>' +
       '<div class="contatos-menu legenda"><span>Contabilidade · ' + C.whatsapp.linhas.contabilidade.exibicao + "</span>" +
       "<span>Jurídico · " + C.whatsapp.linhas.juridico.exibicao + "</span></div>" +
@@ -122,6 +144,18 @@
     if (C.whatsapp.linhas[k]) el.textContent = C.whatsapp.linhas[k].exibicao;
   });
   void principal;
+
+  /* ---------- Submenu de serviços: abre ao passar o mouse, no clique da seta ou pelo teclado ---------- */
+  var sub = document.querySelector(".tem-sub");
+  if (sub) {
+    var subBtn = sub.querySelector(".sub-btn");
+    var abrirSub = function (abrir) { sub.classList.toggle("aberto", abrir); subBtn.setAttribute("aria-expanded", abrir ? "true" : "false"); };
+    subBtn.addEventListener("click", function () { abrirSub(!sub.classList.contains("aberto")); });
+    sub.addEventListener("mouseenter", function () { abrirSub(true); });
+    sub.addEventListener("mouseleave", function () { abrirSub(false); });
+    sub.addEventListener("focusout", function (e) { if (!sub.contains(e.relatedTarget)) abrirSub(false); });
+    sub.addEventListener("keydown", function (e) { if (e.key === "Escape" && sub.classList.contains("aberto")) { abrirSub(false); subBtn.focus(); } });
+  }
 
   /* ---------- Cabeçalho compacto ao rolar (88 → 64px) ---------- */
   var header = document.getElementById("topo");

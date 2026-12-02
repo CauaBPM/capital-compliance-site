@@ -35,7 +35,7 @@
     var atual = menu.querySelector("[aria-current]");
     var topoInd = function () { var a = menu.querySelector("a"); if (a) indM.style.top = (a.getBoundingClientRect().bottom - menu.getBoundingClientRect().top - 2) + "px"; };
     var voltar = function () { topoInd(); posicionar(indM, atual, menu); };
-    menu.querySelectorAll("a").forEach(function (a) {
+    menu.querySelectorAll(":scope > li > a").forEach(function (a) {
       a.addEventListener("mouseenter", function () { topoInd(); posicionar(indM, a, menu); });
       a.addEventListener("focus", function () { topoInd(); posicionar(indM, a, menu); });
     });
