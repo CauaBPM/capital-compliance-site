@@ -139,3 +139,11 @@ body.menu-aberto .cc-wa-fixo { opacity: 0; visibility: hidden; }
 .cc-costura-secao .fio { fill: none; stroke: var(--ouro-claro); stroke-width: 1.5; }
 @media (max-width: 759px) { .cc-costura-secao svg { height: 22px; } }
 @media (prefers-reduced-motion: reduce) { .cc-costura-secao .fio { stroke-dashoffset: 0 !important; } }
+
+/* Celular: as quatro áreas de serviço cabem na tela, em duas colunas, sem nada cortado */
+@media (max-width: 759px) {
+  .abas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; overflow: visible; border-bottom: 0; -webkit-mask-image: none; mask-image: none; }
+  .abas button { white-space: normal; text-align: left; padding: 12px 0; border-bottom: 1px solid var(--linha); }
+  .abas.com-indicador .cc-indicador { display: none; }
+  .abas.com-indicador button::after { display: block; left: 0; right: 0; }
+}
