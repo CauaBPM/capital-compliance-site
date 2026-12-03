@@ -10,10 +10,10 @@
 <meta name="description" content="Peça uma proposta por escrito à Capital Compliance. Nome, um meio de contato e o assunto bastam para começar.">
 <link rel="preload" href="assets/fontes/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fontes/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fontes.css?v=20261202163335">
-<link rel="stylesheet" href="assets/site.css?v=20261202163335">
-<link rel="stylesheet" href="assets/exemplos.css?v=20261202163335">
-<link rel="stylesheet" href="assets/detalhes.css?v=20261202163335">
+<link rel="stylesheet" href="assets/fontes.css?v=20261203093429">
+<link rel="stylesheet" href="assets/site.css?v=20261203093429">
+<link rel="stylesheet" href="assets/exemplos.css?v=20261203093429">
+<link rel="stylesheet" href="assets/detalhes.css?v=20261203093429">
 </head>
 <body data-pagina="proposta">
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -24,7 +24,7 @@
     <div class="wrap">
       <span class="rotulo entra">Proposta por escrito</span>
       <h1 id="t-proposta" class="entra">Solicitar proposta</h1>
-      <p class="sub entra" style="animation-delay:120ms">Três campos bastam. Retornamos pelo canal que você escolher.</p>
+      <p class="sub entra" style="animation-delay:120ms" data-texto-wa="Preencha e o pedido abre pronto no WhatsApp. É só tocar em enviar.">Três campos bastam. Retornamos pelo canal que você escolher.</p>
     </div>
   </section>
 
@@ -42,7 +42,7 @@
           <p class="erro" id="nome-erro" hidden></p>
         </div>
 
-        <fieldset class="campo">
+        <fieldset class="campo" data-so-envio>
           <legend>Como prefere receber o retorno?</legend>
           <div class="opcoes">
             <label for="retorno-wa"><input type="radio" id="retorno-wa" name="retorno" value="whatsapp" checked> WhatsApp</label>
@@ -50,7 +50,7 @@
           </div>
         </fieldset>
 
-        <div class="campo">
+        <div class="campo" data-so-envio>
           <label for="contato" id="rotulo-contato">Seu WhatsApp com DDD</label>
           <p class="dica" id="dica-contato">Só números, com DDD. Usaremos só para responder a este pedido.</p>
           <input type="tel" id="contato" name="contato" autocomplete="tel-national" inputmode="tel" maxlength="120" aria-describedby="dica-contato contato-erro">
@@ -100,7 +100,7 @@
         <div class="bloco">
           <h2 class="subt">O que acontece depois</h2>
           <ol class="sequencia" style="grid-template-columns:1fr; gap:0">
-            <li style="padding:0 0 20px 28px"><span class="num"></span><p>A área responsável retorna pelo canal escolhido.</p></li>
+            <li style="padding:0 0 20px 28px"><span class="num"></span><p data-texto-wa="Você envia o pedido pelo WhatsApp e a contabilidade responde por lá.">A área responsável retorna pelo canal escolhido.</p></li>
             <li style="padding:0 0 20px 28px"><span class="num"></span><p>Conversamos para entender o caso.</p></li>
             <li style="padding:0 0 0 28px"><span class="num"></span><p>Você recebe a proposta por escrito, com valores e reajuste.</p></li>
           </ol>
@@ -116,9 +116,9 @@
 </main>
 
 <div data-inc="rodape"></div>
-<script src="assets/config.js?v=20261202163335"></script>
-<script src="assets/site.js?v=20261202163335"></script>
-<script src="assets/exemplos.js?v=20261202163335"></script>
-<script src="assets/detalhes.js?v=20261202163335"></script>
+<script src="assets/config.js?v=20261203093429"></script>
+<script src="assets/site.js?v=20261203093429"></script>
+<script src="assets/exemplos.js?v=20261203093429"></script>
+<script src="assets/detalhes.js?v=20261203093429"></script>
 </body>
 </html>

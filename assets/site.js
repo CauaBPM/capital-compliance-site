@@ -262,6 +262,15 @@
   }
   radios.forEach(function (r) { r.addEventListener("change", ajustarContato); });
 
+  // Sem destino de envio configurado, o pedido segue pelo WhatsApp: o site monta a mensagem
+  // e a pessoa só toca em enviar. Os campos de canal e contato saem, porque o WhatsApp já identifica quem escreve.
+  var modoWa = !C.formEndpoint;
+  if (modoWa) {
+    form.querySelectorAll("[data-so-envio]").forEach(function (el) { el.hidden = true; });
+    document.querySelectorAll("[data-texto-wa]").forEach(function (el) { el.textContent = el.getAttribute("data-texto-wa"); });
+    document.getElementById("enviar").textContent = "Continuar no WhatsApp";
+  }
+
   function erroDe(campo) { return document.getElementById(campo.id + "-erro"); }
   function marcarErro(campo, msg) {
     campo.setAttribute("aria-invalid", "true");
@@ -284,7 +293,9 @@
     [nome, contato, assunto].forEach(limparErro);
     if (nome.value.trim().length < 2) { marcarErro(nome, "Informe seu nome."); erros.push(nome); }
     var v = contato.value.trim();
-    if (porEmail) {
+    if (modoWa) {
+      // contato não é pedido: a conversa já vem do WhatsApp da pessoa
+    } else if (porEmail) {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { marcarErro(contato, "Informe um e-mail completo, como nome@empresa.com.br."); erros.push(contato); }
     } else {
       var dig = v.replace(/\D/g, "");
@@ -342,16 +353,20 @@
 
     function restaurar() { botao.removeAttribute("aria-busy"); botao.disabled = false; botao.textContent = textoBotao; }
 
-    if (!C.formEndpoint) {
-      // Integração pendente: não fingir envio.
-      setTimeout(function () {
-        restaurar();
-        mostrarResultado("pendente",
-          "<h2>Envio pelo site indisponível no momento</h2>" +
-          "<p>Seu pedido <b>não foi enviado</b>. Para pedir sua proposta agora, fale com a gente pelo WhatsApp.</p>" +
-          "<p>" +
-          '<a data-wa-dinamico href="' + waLink(null, "Olá, vim pelo site da Capital Account e gostaria de pedir uma proposta.") + '" target="_blank" rel="noopener">Pedir proposta pelo WhatsApp →</a></p>');
-      }, 400);
+    if (modoWa) {
+      var linhas = ["Olá, vim pelo site da Capital Account e gostaria de pedir uma proposta.", "",
+        "Nome: " + dados.nome,
+        "Assunto: " + assunto.options[assunto.selectedIndex].text];
+      if (dados.empresa) linhas.push("Empresa: " + dados.empresa);
+      if (dados.detalhes) linhas.push("Detalhes: " + dados.detalhes);
+      var link = waLink(null, linhas.join("\n"));
+      restaurar();
+      // Não dizemos que o pedido foi enviado: ele só chega quando a pessoa toca em enviar no WhatsApp.
+      mostrarResultado("pendente",
+        "<h2>Falta um passo: enviar no WhatsApp</h2>" +
+        "<p>Abrimos o WhatsApp com o seu pedido já escrito. Ele só chega até nós quando você tocar em <b>enviar</b> na conversa.</p>" +
+        '<p>O WhatsApp não abriu? <a data-wa-dinamico href="' + link + '" target="_blank" rel="noopener">Abrir o pedido no WhatsApp →</a></p>');
+      window.open(link, "_blank", "noopener");
       return;
     }
 
